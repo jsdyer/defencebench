@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "defencebench",
+  "title": "Defence Bench",
+  "description": "Convert a share of Canada’s GDP to dollars. Compare core defence and broader security scenarios across years using official annual GDP.",
+  "category": "explorers",
+  "tags": [
+    "defence",
+    "GDP",
+    "Canada",
+    "NATO",
+    "core spending",
+    "Parliamentary Budget Officer",
+    "security",
+    "budget",
+    "calculator"
+  ],
+  "icon": "percent",
+  "url": "/defencebench/",
+  "source": "https://github.com/jsdyer/defencebench",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Statistics Canada annual GDP at current prices anchors scenarios. The Parliamentary Budget Officer’s February 2026 report supplies the reference assumptions."
   }
 }

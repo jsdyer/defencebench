@@ -1,40 +1,60 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="cobalt">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><meta name="referrer" content="no-referrer">
+<title>Calculate Canadian defence spending scenarios as a share of GDP · CoolCode</title>
+<link rel="stylesheet" href="./style.css"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<header><div class="wrap">
+<nav><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#history">History</a><a href="#method">Sources</a></nav>
+<p class="eyebrow">Canada / Fiscal scenarios</p>
+<h1>{{TITLE}}</h1>
+<p class="intro">What does a percentage point of GDP mean in dollars? Choose a year and adjust the shares for core defence and broader security.</p>
+{{COMMITMENTS}}
+</div></header>
+<main class="wrap">
+<p role="status" id="error">Reading Canada’s annual GDP series…</p>
+<noscript>Enable JavaScript for the calculator or see the source links below.</noscript>
+<div id="tool" hidden>
+<section id="desk"><div class="settings">
+<div class="row"><label>GDP year <select id="year"></select></label><span id="gdp"></span></div>
+<div id="presets"></div>
+<div id="controls"></div>
+</div>
+<div class="result" aria-live="polite">
+<div class="row"><strong id="headline"></strong><span id="yearTag"></span></div>
+<strong id="amount"></strong><p>Canadian dollars · illustrative annual total</p>
+<div class="track"><div id="primary"></div><div id="extra"></div></div>
+<div class="row"><span class="key">Core defence</span><b id="a"></b></div>
+<div class="row"><span class="key yellow">Broader security</span><b id="b"></b></div>
+<div class="row"><span id="versus"></span><b id="c"></b></div>
+<div class="delta"><b id="difference"></b><span id="points"></span></div>
+</div></section>
+<section class="highlight"><p id="one"></p><button id="copy">Copy scenario link</button></section><p role="status" id="copied"></p>
+<section id="history"><p class="eyebrow">Historical GDP · constant shares</p><div class="row"><h2>Same shares, different year</h2><button id="download">Download CSV</button></div>
+<p>Pick a bar to use that year’s GDP above. The bars apply your percentages to each year’s economy. Actual military spending follows a different path.</p>
+<div class="row"><label>GDP release <select id="edition"></select></label><b id="historyAmount"></b></div>
+<div id="plot" role="group" aria-label="Illustrative annual total in current Canadian dollars"></div>
+<div class="row"><span id="from"></span><span>Current dollars, CAD</span><span id="to"></span></div>
+<p id="revision"></p>
+<details><summary>See the exact dollar amounts</summary><div class="table" tabindex="0" role="region" aria-label="Scenario calculations by calendar year">
+<table><thead><tr><th>Year</th><th>GDP</th><th>Core</th><th>Broader</th><th>Total</th><th>Baseline</th><th>Difference</th></tr></thead><tbody id="rows"></tbody></table></div>
+</details></section>
+</div>
+<!-- common-use-links -->
+<section id="method"><p class="eyebrow">Reading the percentages</p><h2>What does the 2035 pledge cover?</h2>
+<p>On February 5, 2026, the <a href="https://www.pbo-dpb.ca/en/publications/RP-2526-022-S--fiscal-implications-meeting-nato-5-commitment--repercussions-financieres-atteinte-cible-5-otan">Parliamentary Budget Officer</a> modelled a path from 2% core defence in 2025 to 3.5% in 2035. Broader security can account for up to 1.5% under the pledge. The PBO held this share at 1.5% in both scenarios.</p>
+<p>“2035 shares” applies those endpoint percentages to the historical GDP year you choose. Its baseline combines 2% core with 1.5% broader spending. “Core only” isolates the same increase with broader spending excluded on both sides.</p>
+<p>The PBO estimated about $33.5 billion in additional cash spending per year on average over ten years in its scenario. This calculator uses one calendar year at a time. A forecast with growing GDP, fiscal-year budgets, accounting charges and NATO eligibility decisions can produce different figures. Treat the results as illustrations. No budget line is assumed to qualify.</p>
+<details open><summary>Data and method</summary>
+<p id="sourceDate"></p>
+<p><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610069901">Statistics Canada, table 36-10-0699-01</a> · <a href="https://www150.statcan.gc.ca/n1/tbl/csv/36100699-eng.zip">CSV (ZIP)</a> · <a href="./gdp.json">Saved GDP releases</a>.</p>
+<p>We use annual expenditure-based GDP at market prices in current dollars, vector v1592185792. We multiply each share by the published GDP in millions and divide by 100. The difference subtracts the baseline from the combined scenario. Totals use unrounded amounts. B means billion and T means trillion. Comparisons across years include price changes.</p>
+<p>Adapted from Statistics Canada under its <a href="https://www.statcan.gc.ca/en/reference/licence">Open Licence</a>. Independent calculations. Source checks run monthly. Earlier saved releases remain available after revisions.</p></details>
+<p>Calculations and CSV creation stay in your browser. Shared links include the percentages, GDP year and release identifier. The CoolCode visit counter receives the tool ID. External links visit the data publishers.</p>
+</section>
+<footer>{{ISSUE_LINK}} · <a href="{{SOURCE_URL}}">Source code</a> · By Jeffrey Dyer</footer>
+</main></body></html>

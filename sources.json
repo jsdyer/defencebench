@@ -1,0 +1,12 @@
+{
+ "page":"https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610069901",
+ "zip":"https://www150.statcan.gc.ca/n1/tbl/csv/36100699-eng.zip",
+ "vector":"v1592185792",
+ "start":1981,
+ "presets":[
+    {"name":"2035 shares", "core":3.5, "security":1.5, "base":3.5},
+    {"name":"Core only", "core":3.5, "security":0, "base":2},
+    {"name":"One more point", "core":3, "security":0, "base":2}
+ ],
+ "limits":{"core":6,"security":3,"base":9}
+}
