@@ -35,3 +35,5 @@ python3 -m http.server 8000 --directory dist
 
 4. Commit source and web/gdp.json, keeping dist/ untracked. For Jeffrey Dyer verify both author and committer emails are 911357+jsdyer@users.noreply.github.com. Push reviewed changes to main and verify the Pages deployment and public archive. Keep the monthly collector manually dispatchable and listed in the schedule guard and independent Linux watchdog. Check both the top-level checked date and latest release.
 5. Follow the [CoolCode lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md). Sync tool.json into the hub catalogue and run `python3 scripts/sync_guides.py --tool defencebench` there before regenerating the README. Verify routing, sitemap and monitoring. Preserve the final navigation pass after HTML generation.
+
+The collector reads the release timestamp from the [Statistics Canada table directory](https://www150.statcan.gc.ca/t1/wds/rest/getAllCubesListLite) and verifies that the last calendar year agrees with the downloaded CSV. This keeps the release date independent of the interactive table page.

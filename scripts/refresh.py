@@ -29,8 +29,8 @@ def fetch(url):
             ctx=ssl.create_default_context(cafile=os.getenv('CODEX_PROXY_CERT'))
             request=Request(url, headers={'User-Agent':'CoolCode.ca annual GDP check'})
             with urlopen(request, timeout=45, context=ctx) as response:
-                content=response.read(5_000_001)
-                require(1000<len(content)<=5_000_000,'Review source size')
+                content=response.read(12_000_001)
+                require(1000<len(content)<=12_000_000,'Review source size')
                 return content
         except OSError:
             if n==2:
@@ -58,10 +58,12 @@ def parse(zipped):
 
 
 def collect(old):
-    html=fetch(CONFIG['page']).decode()
-    release=dt.date.fromisoformat(re.search(r'Release date:\s*(\d{4}-\d{2}-\d{2})',html)[1]).isoformat()
+    directory=json.loads(fetch('https://www150.statcan.gc.ca/t1/wds/rest/getAllCubesListLite'))
+    [table]=[r for r in directory if str(r['productId'])=='36100699']
+    release=dt.datetime.fromisoformat(table['releaseTime']).date().isoformat()
     data=fetch(CONFIG['zip'])
     values=parse(data)
+    require(max(values)==table["cubeEndDate"][:4],"Metadata and GDP table end in different years")
     history=list(old.get('releases',[]))
     prev=history[-1] if history else {}
     require(release>=prev.get('released','') and release<=TODAY and max(values)>=max(prev.get('millions',{'0':0})),

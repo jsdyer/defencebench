@@ -19,7 +19,7 @@ class TestSource(unittest.TestCase):
                 r.parse(test)
 
     def test_revisions(self):
-        page=b'Release date: 2026-11-30'
+        page=b'[{"productId":36100699,"releaseTime":"2026-11-30T13:30:00Z","cubeEndDate":"1981-01-01T05:00:00Z"}]'
         with patch.object(r,'fetch',side_effect=[page,zipped(),page,zipped(),page,zipped(val=500001)]):
             first=r.collect({})
             self.assertEqual(first,r.collect(first))
